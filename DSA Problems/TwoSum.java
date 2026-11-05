@@ -37,6 +37,51 @@ O(1) - No additional data structure is used.
 /*
 Problem: Two Sum
 
+Approach: Better - Sorting + Two Pointers
+
+Idea:
+Sort the array and use two pointers to find a pair of elements whose sum equals the target.
+Move the pointers based on whether the current sum is smaller or greater than the target.
+
+How:
+1. Sort the array in ascending order.
+2. Initialize left pointer at index 0 and right pointer at the last index.
+3. Calculate the sum of the elements at both pointers.
+4. If the sum equals the target, return both elements.
+5. If the sum is smaller than the target, increment the left pointer to get a larger sum.
+6. If the sum is greater than the target, decrement the right pointer to get a smaller sum.
+7. Continue until both pointers meet.
+8. If no pair is found, return {-1, -1}.
+
+Time Complexity:
+O(n log n) - Sorting takes O(n log n), and the two-pointer traversal takes O(n).
+
+Space Complexity:
+Depends on the sorting implementation - Java's primitive array sorting may use additional workspace.
+
+Note:
+This approach returns the matching values, not their original indices.
+Sorting also modifies the original array.
+*/
+    public static int[] better(int arr[],int target){
+        Arrays.sort(arr);
+        int left=0;
+        int right=arr.length-1;
+        while(left<right){
+            int sum=arr[left]+arr[right];
+            if(sum==target){
+                return new int[]{left,right};
+            }else if(sum<target){
+                left++;
+            }else{
+                right--;
+            }
+        }
+        return new int[]{-1,-1};
+    }
+/*
+Problem: Two Sum
+
 Approach: Optimal - HashMap
 
 Idea:
@@ -74,6 +119,7 @@ O(n) - The HashMap can store up to n elements.
         int arr[]={2,7,11,15};
         int target=9;
         System.out.println(Arrays.toString(bruteforce(arr,target)));
+        System.out.println(Arrays.toString(better(arr,target)));
         System.out.println(Arrays.toString(optimal(arr,target)));
     }
 }
