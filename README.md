@@ -16,3 +16,4 @@
 | 42 | Search in Rotated Sorted Array | Arrays, Binary Search | Medium | [View Code](<DSA Problems/SearchinRotatedSortedArray.java>) |
 | 43 | Two Sum | Arrays, HashMap | Easy | [View Code](<DSA Problems/TwoSum.java>) |
 | 44 | Move Zeroes | Arrays, Two Pointers, In-place Modification | Easy | [View Code](<DSA Problems/MoveZeroes.java>) |
+| 45 | Range Sum Query - Immutable | Arrays, Prefix Sum | Easy | [View Code](<DSA Problems/RangeSumQueryImmutable.java>) |
